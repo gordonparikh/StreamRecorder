@@ -7,7 +7,7 @@ import operator
 import logging
 import re
 import requests
-import subprocess
+import subprocess32 as subprocess
 import sys
 import threading
 import traceback
@@ -408,6 +408,8 @@ class ProcessManager(object):
             f.write('### PROCESS LOG FOR PROCESS {} ###\n\n'.format(self.currentFile if self.createFilename else 'Unknown'))
         try:
             # all ouptut should go to stderr, but watch stdout too anyways
+            with open(self.processLogName, 'a') as f:
+                f.write(" ".join(self.cmd_args))
             self.process = subprocess.Popen(self.cmd_args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0, universal_newlines=True)
         except Exception as f:
             raise f
@@ -613,7 +615,7 @@ class CameraRecorder(ProcessManager):
         cmd_args = []
         if self.streamType == 'RTSP':
             cmd_args = ['ffmpeg', '-y', '-use_wallclock_as_timestamps', '1', '-loglevel', self.ffmpegLogLevel,
-                             '-rtsp_transport', 'tcp', '-stimeout', '5000000', '-i', self.streamURL, '-c:v', self.codec,
+                             '-rtsp_transport', 'tcp', '-timeout', '5000000', '-i', self.streamURL, '-c:v', self.codec,
                              '-r', str(self.framerate), '-t', str(videoDuration), self.currentFile]
         elif self.isHlsDash():
             # NOTE that we don't set a framerate for HLS/DASH

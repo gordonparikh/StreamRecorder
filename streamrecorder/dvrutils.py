@@ -4,7 +4,7 @@ import math
 import time
 import traceback
 import logging, logging.handlers
-import subprocess
+import subprocess32 as subprocess
 
 def grabframe(streamUrl, outputImage, loglevel='quiet'):
     """
@@ -236,4 +236,4 @@ def kill_process(process, logger):
     pstat = process.poll()
     if pstat is None:
         logger.critical("Could not kill process! Somthing weird is happening!")
-        
+

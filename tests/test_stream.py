@@ -119,7 +119,7 @@ def test_camerarecorder_build_command():
     recorder.streamURL = 'rtsp://user:pass@ipaddr/stream'
     cmd = recorder.build_command(500)
     assert cmd == ['ffmpeg', '-y', '-use_wallclock_as_timestamps', '1', '-loglevel',
-                                 'warning', '-rtsp_transport', 'tcp', '-stimeout', '5000000',
+                                 'warning', '-rtsp_transport', 'tcp', '-timeout', '5000000',
                                  '-i', 'rtsp://user:pass@ipaddr/stream', '-c:v', 'copy', '-r',
                                  '15', '-t', '500', 'dir/file.avi']
 
